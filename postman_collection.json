@@ -1,0 +1,141 @@
+{
+  "info": {
+    "name": "Biblioteca - Libros API",
+    "_postman_id": "b2d9b2ef-0000-4e9a-bbbb-cccccccccccc",
+    "description": "Colección de pruebas para CRUD de Libro",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear Libro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\": \"Ficciones\", \"autor\": \"Jorge Luis Borges\", \"anioPublicacion\": 1944, \"disponible\": true}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/libros",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "libros"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Listar Libros",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/libros",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "libros"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filtrar por Autor",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/libros?autor=garcia",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "libros"
+          ],
+          "query": [
+            {
+              "key": "autor",
+              "value": "garcia"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Obtener por ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/libros/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "libros",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Actualizar",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\": \"Ficciones (Edición Ampliada)\", \"autor\": \"Jorge Luis Borges\", \"anioPublicacion\": 1944, \"disponible\": false}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/libros/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "libros",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Eliminar",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:8080/libros/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "libros",
+            "1"
+          ]
+        }
+      }
+    }
+  ]
+}
